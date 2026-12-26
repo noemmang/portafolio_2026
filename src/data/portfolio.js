@@ -124,7 +124,7 @@ export const skillNodes = [
   { id: "java", label: "Java", icon: "fa-brands fa-java", category: "backend", parent: "root", done: true },
   { id: "php", label: "PHP", icon: "fa-brands fa-php", category: "backend", parent: "root", done: true },
   { id: "python", label: "Python", icon: "fa-brands fa-python", category: "backend", parent: "root", done: true },
-  { id: "laravel", label: "Laravel", icon: "devicon-laravel-original", category: "backend", parent: "php", done: true },  { id: "springboot", label: "Spring Boot", icon: "fa-solid fa-leaf", category: "backend", parent: "java", done: false },
+  { id: "laravel", label: "Laravel", icon: "devicon-laravel-original", category: "backend", parent: "php", done: true },  { id: "springboot", label: "Spring Boot", icon: "fa-solid fa-leaf", category: "backend", parent: "java", done: true },
   { id: "fastapi", label: "FastAPI", icon: "devicon-fastapi-plain", category: "backend", parent: "python", done: false },
   { id: "csharp", label: "C#", icon: "devicon-csharp-plain", category: "backend", parent: "root", done: true },
   { id: "puntonet", label: ".NET", icon: "devicon-dot-net-plain", category: "backend", parent: "csharp", done: true },
@@ -154,6 +154,144 @@ export const skillNodes = [
 // `paragraphs`, `bullets`, `code` (bloque de código) y `table` ({ head, rows }). Los textos
 // admiten **negrita** y `código` en línea. Los títulos de sección se traducen a mano en es/en.
 export const projects = [
+  {
+    id: 5,
+    title: "yooFinans",
+    description: {
+      es: "Simulador de carteras de ETF y fondos indexados con precios reales y estimación de la fiscalidad española.",
+      en: "Portfolio simulator for ETFs and index funds with real prices and estimated Spanish taxation.",
+    },
+    images: ["/img/yooFinans/yooFinans_1.png"],
+    tags: ["Angular", "Java", "Spring Boot", "PostgreSQL", "Azure", "Docker", "GitHub Actions", "ECharts"],
+    tagIcons: [
+      "fa-brands fa-angular",
+      "fa-brands fa-java",
+      "fa-solid fa-leaf",
+      "fa-solid fa-database",
+      "fa-brands fa-microsoft",
+      "fa-brands fa-docker",
+      "fa-brands fa-github",
+      "fa-solid fa-chart-line",
+    ],
+    github: "https://github.com/noemmang/yooFinans",
+    live: "https://yoofinans.noemmang.com",
+    readme: {
+      es: [
+        {
+          title: "¿Qué es?",
+          paragraphs: [
+            "Simulador de carteras de inversión en **ETF y fondos indexados** con precios diarios reales de mercado. Permite simular compras, ventas y aportaciones periódicas y estimar la fiscalidad española sin arriesgar dinero real.",
+            "No es un bróker ni ofrece asesoramiento financiero o fiscal.",
+          ],
+        },
+        {
+          title: "Objetivo",
+          paragraphs: [
+            "Esto es lo que buscaba aprender:",
+          ],
+          bullets: [
+            "**Arquitectura hexagonal** dentro de un monolito modular.",
+            "**Java y Spring Boot** con JPA y PostgreSQL.",
+            "**Cálculo financiero preciso** con `BigDecimal`.",
+            "**Pruebas** de reglas de negocio y de arquitectura.",
+          ],
+        },
+        {
+          title: "Qué se puede hacer",
+          bullets: [
+            "Crear **carteras virtuales** con posiciones, historial y comisiones configurables.",
+            "**Comprar, vender y traspasar** fondos, con sus propias reglas de ejecución.",
+            "Ver un **dashboard** con valor, rentabilidad, evolución y distribución.",
+            "Programar **planes de inversión** y hacer **simulaciones históricas** comparando dos repartos.",
+            "Estimar la **fiscalidad española** por ejercicio.",
+            "Crear **alertas de precio** con avisos en la web.",
+            "Interfaz en español e inglés.",
+          ],
+        },
+        {
+          title: "Arquitectura",
+          paragraphs: [
+            "**Monolito modular** con arquitectura hexagonal. El dominio no depende de Spring ni de JPA, y las dependencias entre capas se verifican con ArchUnit.",
+          ],
+          code: "Frontend (Angular)\n      │  REST + JWT\n      ▼\nBackend (Spring Boot)\n      │\n      ▼\nPostgreSQL (Neon)\n      ▲\n      │\nJob de ingestión ◄─── Fuentes de precios",
+        },
+        {
+          title: "Stack",
+          bullets: [
+            "**Frontend**: Angular, Angular Material, Apache ECharts y Transloco.",
+            "**Backend**: Java 25, Spring Boot, Spring Security con JWT, JPA y Flyway.",
+            "**Datos**: PostgreSQL en Neon, con precios de Alpha Vantage y EODHD.",
+            "**Pruebas**: JUnit, Mockito, Testcontainers, ArchUnit y Vitest.",
+          ],
+        },
+        {
+          title: "Despliegue y CI/CD",
+          bullets: [
+            "Frontend en **Azure Static Web Apps** y backend en **Azure Container Apps** con escala a cero.",
+            "Un job programado descarga los precios cada día laborable.",
+            "**GitHub Actions**: pruebas, publicación de la imagen Docker y despliegue con OIDC.",
+          ],
+        },
+      ],
+      en: [
+        {
+          title: "What is it?",
+          paragraphs: [
+            "An investment portfolio simulator for **ETFs and index funds** with real daily market prices. It lets you simulate purchases, sales and recurring contributions and estimate Spanish taxation without risking real money.",
+            "It is not a broker and does not give financial or tax advice.",
+          ],
+        },
+        {
+          title: "Goal",
+          paragraphs: [
+            "This is what I wanted to learn:",
+          ],
+          bullets: [
+            "**Hexagonal architecture** inside a modular monolith.",
+            "**Java and Spring Boot** with JPA and PostgreSQL.",
+            "**Precise financial calculations** with `BigDecimal`.",
+            "**Testing** of business rules and architecture.",
+          ],
+        },
+        {
+          title: "What you can do",
+          bullets: [
+            "Create **virtual portfolios** with holdings, history and configurable fees.",
+            "**Buy, sell and transfer** funds, with their own execution rules.",
+            "See a **dashboard** with value, returns, evolution and allocation.",
+            "Schedule **investment plans** and run **historical simulations** comparing two allocations.",
+            "Estimate **Spanish taxes** per year.",
+            "Create **price alerts** with in-app notifications.",
+            "Interface in Spanish and English.",
+          ],
+        },
+        {
+          title: "Architecture",
+          paragraphs: [
+            "A **modular monolith** with hexagonal architecture. The domain does not depend on Spring or JPA, and layer dependencies are verified with ArchUnit.",
+          ],
+          code: "Frontend (Angular)\n      │  REST + JWT\n      ▼\nBackend (Spring Boot)\n      │\n      ▼\nPostgreSQL (Neon)\n      ▲\n      │\nIngestion job ◄─── Price sources",
+        },
+        {
+          title: "Stack",
+          bullets: [
+            "**Frontend**: Angular, Angular Material, Apache ECharts and Transloco.",
+            "**Backend**: Java 25, Spring Boot, Spring Security with JWT, JPA and Flyway.",
+            "**Data**: PostgreSQL on Neon, with prices from Alpha Vantage and EODHD.",
+            "**Testing**: JUnit, Mockito, Testcontainers, ArchUnit and Vitest.",
+          ],
+        },
+        {
+          title: "Deployment and CI/CD",
+          bullets: [
+            "Frontend on **Azure Static Web Apps** and backend on **Azure Container Apps** with scale-to-zero.",
+            "A scheduled job downloads prices every weekday.",
+            "**GitHub Actions**: tests, Docker image publishing and deployment through OIDC.",
+          ],
+        },
+      ],
+    },
+  },
   {
     id: 1,
     title: "InmoDomain",
@@ -201,6 +339,7 @@ export const projects = [
           bullets: [
             "**Explorar** el precio medio por m² y el volumen de compraventas de cada provincia, con una línea temporal para ver cómo cambian los datos.",
             "**Comparar** provincias lado a lado, también en el histórico.",
+            "Ver la **obra de vivienda** por provincia: viviendas iniciadas y terminadas.",
             "Consultar el **Property Score**, alternando entre percentil histórico y ranking nacional, con tendencia trimestral o interanual.",
             "Guardar **favoritos** y crear **alertas** sobre el score, los índices o el precio por m². Se disparan una vez por periodo de dato.",
             "Recibir **notificaciones** en la web, con contador de no leídas.",
@@ -275,6 +414,7 @@ export const projects = [
           bullets: [
             "**Explore** the average price per m² and the sales volume of each province, with a timeline to see how the data changes.",
             "**Compare** provinces side by side, historical data included.",
+            "See **housing construction** per province: homes started and completed.",
             "Check the **Property Score**, switchable between historical percentile and national ranking, with quarterly or year-over-year trend.",
             "Save **favorites** and create **alerts** on the score, the indexes or the price per m². They fire once per data period.",
             "Get in-app **notifications** with an unread counter.",
